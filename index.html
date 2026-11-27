@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2eefb">
+<meta name="description" content="Mi ficha para el amigo secreto: tallas, gustos e ideas de regalo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ficha de Rodrigo · Amigo secreto">
+<meta property="og:description" content="Tallas, gustos e ideas de regalo.">
+<meta property="og:image" content="https://rfloresa3.github.io/amigo-secreto/foto.jpg">
+<meta property="og:url" content="https://rfloresa3.github.io/amigo-secreto/">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style>
+<title>Ficha de Rodrigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..600&display=swap">
+<style>
+  /* Layout: tarjeta vertical (máx. 440px), piezas de vidrio claro sobre un fondo de degradados lila, morado y azul; orden pensado para quien regala */
+  :root {
+    --bg: #f2eefb;
+    --fg: #3b3452;
+    --fg-strong: #1e1833;
+    --muted: #7b7394;
+    --glass: rgba(255, 255, 255, 0.42);
+    --glass-2: rgba(255, 255, 255, 0.62);
+    --stroke: rgba(255, 255, 255, 0.75);
+    --edge: rgba(110, 80, 200, 0.12);
+    --shine: rgba(255, 255, 255, 0.95);
+    --violet: #7a5af5;
+    --violet-ink: #5b3fd6;
+    --blue: #4a72f0;
+    --red: #e5484d;
+    --grad: linear-gradient(120deg, #a77bff 0%, #6d4cf0 50%, #3f6cf0 100%);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, "Segoe UI", sans-serif;
+    --r: 26px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fondo: manchas de color desenfocadas que el vidrio refracta */
+  .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+  .aura i { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .aura i:nth-child(1) { width: 75vmax; height: 75vmax; left: -30vmax; top: -25vmax; background: radial-gradient(circle, #c4a8ff 0%, transparent 65%); opacity: 0.9; }
+  .aura i:nth-child(2) { width: 60vmax; height: 60vmax; right: -28vmax; top: 25vh; background: radial-gradient(circle, #a9bcff 0%, transparent 65%); opacity: 0.85; }
+  .aura i:nth-child(3) { width: 55vmax; height: 55vmax; left: -15vmax; bottom: -25vmax; background: radial-gradient(circle, #e2b8ff 0%, transparent 65%); opacity: 0.8; }
+
+  .card { max-width: 440px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .glass {
+    position: relative;
+    background: var(--glass);
+    border: 1px solid var(--stroke);
+    border-radius: var(--r);
+    padding: 22px 20px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    box-shadow: inset 0 1px 0 var(--shine), 0 0 0 1px var(--edge), 0 18px 40px -22px rgba(90, 60, 180, 0.35);
+  }
+  .span-2 { grid-column: span 2; }
+
+  .label { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 24px; font-weight: 300; line-height: 1.15; color: var(--fg-strong); letter-spacing: -0.015em; text-wrap: balance; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  /* Hero */
+  .hero { padding: 0; overflow: hidden; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 30px; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; filter: saturate(0.85) brightness(1.03); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(196,168,255,0.35) 100%); pointer-events: none; }
+  .hero-tag {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-strong);
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85);
+    -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  }
+  .hero-panel {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255,255,255,0.85);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: inset 0 1px 0 #fff, 0 12px 30px -16px rgba(60, 40, 140, 0.45);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .name { margin: 0; font-size: clamp(34px, 10.5vw, 46px); font-weight: 300; line-height: 0.95; letter-spacing: -0.035em; color: var(--fg-strong); }
+  .name b { font-weight: 600; display: block; }
+  .words { display: flex; gap: 8px; flex-wrap: wrap; }
+  .words li { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(122,90,245,0.25); color: var(--violet-ink); }
+  .hero-note { font-size: 11.5px; color: var(--muted); }
+
+  /* Tallas */
+  .sizes { display: flex; flex-direction: column; gap: 12px; }
+  .size { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .size span { font-size: 13px; color: var(--muted); }
+  .size strong { font-size: 34px; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+
+  /* Colores */
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .d-violet { background: linear-gradient(160deg, #a77bff, var(--violet-ink)); }
+  .dot { width: 30px; height: 30px; flex: none; border-radius: 50%; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 6px 14px -6px rgba(40,20,90,0.5); }
+  .d-black { background: linear-gradient(160deg, #3a3546, #050408); }
+  .d-blue { background: linear-gradient(160deg, #7f9dff, var(--blue)); }
+  .d-red { background: linear-gradient(160deg, #ff8f92, var(--red)); }
+  .no-yellow { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .no-yellow i { width: 14px; height: 14px; border-radius: 50%; background: #e3bd1d; position: relative; opacity: 0.8; }
+  .no-yellow i::after { content: ""; position: absolute; left: -3px; right: -3px; top: 6px; height: 2px; background: var(--fg-strong); transform: rotate(-45deg); }
+
+  /* Ideas */
+  .ideas { background: linear-gradient(150deg, rgba(196,168,255,0.55), rgba(255,255,255,0.45) 55%, rgba(169,188,255,0.4)); }
+  .idea-list { display: flex; flex-direction: column; }
+  .idea { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(110,80,200,0.14); }
+  .idea:first-child { border-top: 0; padding-top: 0; }
+  .idea span { color: var(--fg-strong); font-weight: 400; }
+  .idea small { font-size: 12.5px; color: var(--muted); text-align: right; }
+  .idea a { font-size: 12.5px; color: var(--violet-ink); text-align: right; text-decoration: none; border-bottom: 1px solid rgba(91,63,214,0.3); }
+  .idea a:hover { color: var(--fg-strong); border-bottom-color: var(--fg-strong); }
+  .idea a:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 4px; }
+  .idea.pick span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+  .roll {
+    appearance: none; cursor: pointer; width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 16px; border-radius: 999px;
+    font-family: var(--font); font-size: 15px; font-weight: 500; color: #fff;
+    background: var(--grad);
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px -12px rgba(91,63,214,0.7);
+  }
+  .roll:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+  .roll svg { width: 20px; height: 20px; flex: none; }
+  .roll.spin svg { animation: spin .6s cubic-bezier(.3,.7,.4,1); }
+  @keyframes spin { to { transform: rotate(720deg); } }
+  .roll-out { font-size: 13px; color: var(--muted); text-align: center; min-height: 1.5em; }
+  .roll-out b { color: var(--violet-ink); font-weight: 600; }
+
+  /* Chips */
+  .notes, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .notes li, .chips li { font-size: 13.5px; padding: 6px 13px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--stroke); box-shadow: 0 0 0 1px var(--edge); }
+  .notes li.want { border: 1px dashed var(--blue); box-shadow: none; color: var(--blue); }
+
+  .list { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .rows { display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; flex-direction: column; gap: 8px; }
+  .row .label { font-size: 10.5px; }
+
+  .avoid .list li::before { content: "✕  "; color: var(--red); font-size: 11px; }
+  .jp { font-size: 34px; font-weight: 400; line-height: 1; letter-spacing: 0.04em; }
+
+  footer { grid-column: span 2; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(255, 255, 255, 0.85); }
+    .hero-panel, .hero-tag { background: rgba(255, 255, 255, 0.88); }
+  }
+  @media (prefers-reduced-motion: reduce) { .roll.spin svg { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main class="card">
+
+  <section class="glass hero span-2" aria-label="Rodrigo Flores">
+    <img src="foto.jpg" alt="Rodrigo con equipo de montaña y bastones en una ladera nevada" width="900" height="1600">
+    <span class="hero-tag">Amigo secreto · 2026</span>
+    <div class="hero-panel">
+      <h1 class="name">Rodrigo <b class="grad">Flores</b></h1>
+      <ul class="words"><li>Curioso</li><li>Conversador</li></ul>
+      <p class="hero-note">Foto sin editar, como todas las mías.</p>
+    </div>
+  </section>
+
+  <section class="glass" aria-label="Mis tallas">
+    <div class="label">Tallas</div>
+    <div class="sizes">
+      <div class="size"><span>Polera</span><strong class="grad">M–L</strong></div>
+      <div class="size"><span>Calzado</span><strong class="grad">43</strong></div>
+    </div>
+  </section>
+
+  <section class="glass" aria-label="Mis colores">
+    <div class="label">Colores</div>
+    <div class="dots"><span class="dot d-violet" title="Morado"></span><span class="dot d-black" title="Negro"></span><span class="dot d-blue" title="Azul"></span><span class="dot d-red" title="Rojo"></span></div>
+    <p class="no-yellow"><i></i>Todo menos amarillo</p>
+  </section>
+
+  <section class="glass ideas span-2" aria-label="Ideas de regalo">
+    <div class="label">Ideas de regalo</div>
+    <p class="lead">Algo con significado. Si además es útil o tiene una broma, mejor.</p>
+    <ul class="idea-list" id="ideas">
+      <li class="idea"><span>Botella Nalgene</span><a href="https://www.andesgear.cl/botella-32oz-wide-mouth-sustain-purple-32-oz-1000-ml-n32ozwm-om2237" target="_blank" rel="noopener">morada, 1 L ↗</a></li>
+      <li class="idea"><span>Un lápiz bonito</span><a href="https://paupapeleria.cl/producto/pilot-acro-1000/" target="_blank" rel="noopener">Pilot Acro 1000 ↗</a></li>
+      <li class="idea"><span>Libreta</span><small>A5, hoja blanca</small></li>
+      <li class="idea"><span>Libro físico</span><small>ver autores abajo</small></li>
+      <li class="idea"><span>Mug térmico</span><a href="https://keep.cl/products/mug-prime-termico-400-ml-copia?pais=cl" target="_blank" rel="noopener">Keep Prime 400 ml ↗</a></li>
+      <li class="idea"><span>Calcetines</span><a href="https://newbalance.cl/calcetines-6-pares-unisex-new-balance-everyday-cushion-crew-negro.html" target="_blank" rel="noopener">New Balance, talla L ↗</a></li>
+      <li class="idea"><span>Un Davidoff</span><a href="https://www.lider.cl/ip/perfumes-y-fragancias/davidoff-essentials-blue-edt-100ml-hombre/00361630563837" target="_blank" rel="noopener">le tenía el ojo a este ↗</a></li>
+      <li class="idea"><span>Bandas elásticas</span><a href="https://www.falabella.com/falabella-cl/product/130183385/Pack-5-Bandas-de-resistencia-8-15-22-40-50MM/130183386" target="_blank" rel="noopener">pack de 5 ↗</a></li>
+    </ul>
+    <button class="roll" id="roll" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 12 12 22 3 12z"/><path d="M3 12h18M12 2 8 12l4 10 4-10z"/></svg>
+      Tirar d8
+    </button>
+    <p class="roll-out" id="rollOut" aria-live="polite">¿Indeciso? Que decida el dado.</p>
+  </section>
+
+  <section class="glass span-2" aria-label="Perfumes">
+    <div class="label">Perfumes</div>
+    <p class="lead">Últimamente he estado viendo perfumes <span class="grad">árabes</span>.</p>
+    <ul class="notes"><li>Dulces ✓</li><li>Amaderados ✓</li><li class="want">Frescos, me faltan</li></ul>
+    <p class="small">No soy regodeón. Se me acabó un Davidoff Cool Water que tenía.</p>
+  </section>
+
+  <section class="glass span-2" aria-label="Snacks">
+    <div class="label">Snacks</div>
+    <ul class="chips"><li>Café, o cualquier cosa con cafeína</li><li>Chocolate con almendras</li><li>Granos de café con chocolate</li><li>Flippys</li></ul>
+  </section>
+
+  <section class="glass span-2" aria-label="Lo que hago">
+    <div class="label">En mi tiempo libre</div>
+    <ul class="chips"><li>Rugby</li><li>Gimnasio</li><li>Running</li><li>Escalada</li><li>Baile</li><li>Fotografía</li><li>D&amp;D</li><li>Videojuegos</li><li>Anime</li><li>Películas</li><li>Música</li></ul>
+  </section>
+
+  <section class="glass span-2" aria-label="Libros, música y cine">
+    <div class="rows">
+      <div class="row">
+        <div class="label">Leo</div>
+        <ul class="chips"><li>Dostoievski</li><li>Orwell</li><li>Lovecraft</li><li>Gombrich</li><li>Hawking</li><li>Ana Huang</li></ul>
+      </div>
+      <div class="row">
+        <div class="label">Escucho</div>
+        <ul class="chips"><li>Billie Eilish</li><li>Olivia Rodrigo</li><li>Dua Lipa</li><li>Chappell Roan</li><li>Radiohead</li><li>The Killers</li><li>Coldplay</li><li>My Chemical Romance</li><li>Black Sabbath</li><li>Los Prisioneros</li><li>Chico Trujillo</li></ul>
+        <p class="small">Y sinfónicas, más soundtracks de películas, series y juegos.</p>
+      </div>
+      <div class="row">
+        <div class="label">Veo</div>
+        <ul class="chips"><li>Anime</li><li>Thriller</li><li>Terror</li><li>Novela</li><li>Animación</li><li>Stop motion</li><li>Teatro</li></ul>
+        <p class="small">Cine de todo tipo. Me fijo mucho en la fotografía y el guion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass avoid" aria-label="Mejor no">
+    <div class="label">Mejor no</div>
+    <ul class="list"><li>Alcohol</li><li>Velas</li><li>Incienso</li><li>Decorativos</li></ul>
+    <p class="small">Sin alergias</p>
+  </section>
+
+  <section class="glass" aria-label="Dato curioso">
+    <div class="label">Dato curioso</div>
+    <p class="jp grad" lang="ja">日本語</p>
+    <p class="small">Estudié japonés un tiempo. Soy bien otaku.</p>
+  </section>
+
+  <footer>Rodrigo Flores</footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('roll');
+    var out = document.getElementById('rollOut');
+    var ideas = Array.prototype.slice.call(document.querySelectorAll('#ideas .idea'));
+    btn.addEventListener('click', function () {
+      var d = Math.floor(Math.random() * ideas.length) + 1;
+      var i = d - 1;
+      ideas.forEach(function (el) { el.classList.remove('pick'); });
+      ideas[i].classList.add('pick');
+      btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin');
+      var name = ideas[i].querySelector('span').textContent;
+      var flavor = d === ideas.length ? ' ¡Crítico!' : d === 1 ? ' Pifia, pero igual me gusta.' : '';
+      out.innerHTML = 'Sacaste <b>' + d + '</b>: ' + name + '.' + flavor;
+    });
+  })();
+</script>
+</body>
+</html>
