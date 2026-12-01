@@ -792,6 +792,101 @@
     .pager-dot, .pager-btn { transition: none; }
   }
 
+  /* ---------- Ocupar toda la pantalla: la card llena la diapositiva ---------- */
+
+  .slide > .card,
+  .slide-hero > .card {
+    max-width: 100%;
+    min-height: 100%;
+    margin: 0 auto;
+    align-content: stretch;
+  }
+
+  /* Portada: la foto llena toda la card */
+  .slide-hero .hero {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
+
+  /* Contenido que se reparte en el alto disponible */
+  .sizes { margin-block: auto; }
+  .dots { margin-block: auto 4px; }
+  .slide-ideas .idea-list { flex: 1; justify-content: space-evenly; }
+  .slide-ideas .roll { margin-top: auto; }
+  .size strong { font-size: clamp(34px, 10vw, 48px); }
+  .dot { width: clamp(30px, 8vw, 40px); height: clamp(30px, 8vw, 40px); }
+  .avoid .list { margin-bottom: auto; }
+  .jp { font-size: clamp(34px, 9vw, 56px); margin-block: auto; }
+
+  /* Pantallas anchas (tablet y computador): más columnas en vez de una card angosta */
+  @media (min-width: 760px) {
+    .slide > .card,
+    .slide-hero > .card {
+      max-width: 1040px;
+      gap: 16px;
+    }
+
+    .slide .card > .span-2 { grid-column: auto; }
+    .slide .card > :only-child { grid-column: 1 / -1; }
+
+    .glass { padding: 28px; }
+    .lead { font-size: 30px; }
+    .slide-ideas .lead { font-size: 24px; }
+
+    /* Portada: foto a la izquierda, nombre a la derecha */
+    .slide-hero .hero {
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .slide-hero .hero img {
+      position: relative;
+      inset: auto;
+      height: 100%;
+      border-radius: 30px 0 0 30px;
+    }
+    .slide-hero .hero::after { display: none; }
+    .slide-hero .hero-panel {
+      position: relative;
+      inset: auto;
+      margin: 32px;
+      padding: 40px 36px;
+      gap: 18px;
+    }
+    .slide-hero .name { font-size: clamp(52px, 6.5vw, 92px); }
+    .slide-hero .words li { font-size: 16px; padding: 6px 16px; }
+    .slide-hero .hero-note { font-size: 14px; }
+
+    /* Ideas en dos columnas */
+    .slide-ideas .idea-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
+      align-content: space-evenly;
+    }
+    .slide-ideas .idea:nth-child(-n+2) { border-top: 0; padding-top: 16px; }
+    .slide-ideas .idea { padding: 16px 0; }
+    .slide-ideas .idea span { font-size: 18px; }
+    .slide-ideas .idea a, .slide-ideas .idea small { font-size: 14px; }
+
+    /* Diapositivas de una sola tarjeta con poco contenido: centrado vertical */
+    .slide .card > [aria-label="Escucho"] { justify-content: center; }
+
+    /* Libros: estantes en dos columnas */
+    #libros {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
+      align-content: center;
+    }
+    #libros > :not(.shelf) { grid-column: 1 / -1; }
+
+    .chips li, .notes li { font-size: 15px; padding: 8px 16px; }
+    .size strong { font-size: 52px; }
+    .dot { width: 44px; height: 44px; }
+  }
+
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .hero-panel { background: rgba(255,255,255,0.88) padding-box, var(--rim) border-box; }
     .hero-tag { background: rgba(255,255,255,0.86); }
