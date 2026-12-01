@@ -388,6 +388,28 @@
     border-bottom: 1px solid rgba(91,63,214,0.3);
   }
 
+  .idea .iname {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .idea .price,
+  .books .price {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    opacity: 0.85;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .books .price {
+    display: block;
+    text-align: right;
+  }
+
   .idea .links {
     display: flex;
     flex-direction: column;
@@ -665,14 +687,14 @@
     <div class="label">Ideas de regalo</div>
     <p class="lead">Algo con significado. Si además es útil o tiene una broma, mejor.</p>
     <ul class="idea-list" id="ideas">
-      <li class="idea"><span>Botella Nalgene</span><a href="https://www.andesgear.cl/botella-32oz-wide-mouth-sustain-purple-32-oz-1000-ml-n32ozwm-om2237" target="_blank" rel="noopener">morada, 1 L ↗</a></li>
-      <li class="idea"><span>Un lápiz bonito</span><a href="https://paupapeleria.cl/producto/pilot-acro-1000/" target="_blank" rel="noopener">Pilot Acro 1000 ↗</a></li>
-      <li class="idea"><span>Libreta</span><small>A5, hoja blanca</small></li>
-      <li class="idea"><span>Libro físico</span><a href="#libros">ver lista abajo ↓</a></li>
-      <li class="idea"><span>Mug térmico</span><div class="links"><a href="https://www.lukout.cl/products/set-de-2-tazas-termicas-beer-mug-500-ml?variant=40250591674497" target="_blank" rel="noopener">set de 2, 500 ml (rosado, da igual) ↗</a><a href="https://www.lukout.cl/products/mug-patagonia-600-ml?variant=40569954500737" target="_blank" rel="noopener">Patagonia 600 ml ↗</a><a href="https://keep.cl/products/mug-prime-termico-400-ml-copia?pais=cl" target="_blank" rel="noopener">Keep Prime 400 ml ↗</a></div></li>
-      <li class="idea"><span>Calcetines</span><a href="https://newbalance.cl/calcetines-6-pares-unisex-new-balance-everyday-cushion-crew-negro.html" target="_blank" rel="noopener">New Balance, talla L ↗</a></li>
-      <li class="idea"><span>Un Davidoff</span><a href="https://www.lider.cl/ip/perfumes-y-fragancias/davidoff-essentials-blue-edt-100ml-hombre/00361630563837" target="_blank" rel="noopener">le tenía el ojo a este ↗</a></li>
-      <li class="idea"><span>Bandas elásticas</span><a href="https://www.falabella.com/falabella-cl/product/130183385/Pack-5-Bandas-de-resistencia-8-15-22-40-50MM/130183386" target="_blank" rel="noopener">pack de 5 ↗</a></li>
+      <li class="idea"><div class="iname"><span>Botella Nalgene</span><small class="price">~$17.900</small></div><a href="https://www.andesgear.cl/botella-32oz-wide-mouth-sustain-purple-32-oz-1000-ml-n32ozwm-om2237" target="_blank" rel="noopener">morada, 1 L ↗</a></li>
+      <li class="idea"><div class="iname"><span>Un lápiz bonito</span><small class="price">~$12.900</small></div><a href="https://paupapeleria.cl/producto/pilot-acro-1000/" target="_blank" rel="noopener">Pilot Acro 1000 ↗</a></li>
+      <li class="idea"><div class="iname"><span>Libreta</span><small class="price">~$5–12 mil</small></div><small>A5, hoja blanca</small></li>
+      <li class="idea"><div class="iname"><span>Libro físico</span><small class="price">~$13–24 mil</small></div><a href="#libros">ver lista abajo ↓</a></li>
+      <li class="idea"><div class="iname"><span>Mug térmico</span><small class="price">~$15–24 mil</small></div><div class="links"><a href="https://www.lukout.cl/products/set-de-2-tazas-termicas-beer-mug-500-ml?variant=40250591674497" target="_blank" rel="noopener">set de 2, 500 ml (rosado, da igual) ↗</a><a href="https://www.lukout.cl/products/mug-patagonia-600-ml?variant=40569954500737" target="_blank" rel="noopener">Patagonia 600 ml ↗</a><a href="https://keep.cl/products/mug-prime-termico-400-ml-copia?pais=cl" target="_blank" rel="noopener">Keep Prime 400 ml ↗</a></div></li>
+      <li class="idea"><div class="iname"><span>Calcetines</span><small class="price">~$13–19 mil</small></div><a href="https://newbalance.cl/calcetines-6-pares-unisex-new-balance-everyday-cushion-crew-negro.html" target="_blank" rel="noopener">New Balance, talla L ↗</a></li>
+      <li class="idea"><div class="iname"><span>Un Davidoff</span><small class="price">~$16.000</small></div><a href="https://www.lider.cl/ip/perfumes-y-fragancias/davidoff-essentials-blue-edt-100ml-hombre/00361630563837" target="_blank" rel="noopener">le tenía el ojo a este ↗</a></li>
+      <li class="idea"><div class="iname"><span>Bandas elásticas</span><small class="price">~$14.000</small></div><a href="https://www.falabella.com/falabella-cl/product/130183385/Pack-5-Bandas-de-resistencia-8-15-22-40-50MM/130183386" target="_blank" rel="noopener">pack de 5 ↗</a></li>
     </ul>
     <button class="roll" id="roll" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 12 12 22 3 12z"/><path d="M3 12h18M12 2 8 12l4 10 4-10z"/></svg>
@@ -701,68 +723,68 @@
   <section class="glass span-2" id="libros" aria-label="Libros que me interesan">
     <div class="label">Libros que me interesan</div>
     <p class="lead">No los he leído. En español o inglés, da igual.</p>
-    <p class="small">Todos rondan los $13–24 mil. El link lleva a una tienda donde lo vi.</p>
+    <p class="small">Precios aproximados a dic. 2026. El link lleva a una tienda donde lo vi.</p>
 
     <details class="shelf">
       <summary>Clásicos y distopías <span>9</span></summary>
       <ul class="books">
-        <li><a href="https://www.buscalibre.cl/libro-los-hermanos-karamazov/9789588925363/p/47011910" target="_blank" rel="noopener">Los hermanos Karamázov</a><small>Dostoievski</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-memorias-del-subsuelo/9789585573529/p/64481744" target="_blank" rel="noopener">Memorias del subsuelo</a><small>Dostoievski</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-proceso/9789585579316/p/68426797" target="_blank" rel="noopener">El proceso</a><small>Kafka</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-castillo/9789566180708/p/67501280" target="_blank" rel="noopener">El castillo</a><small>Kafka</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-la-peste/9789588611518/p/17585752" target="_blank" rel="noopener">La peste</a><small>Camus</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-un-mundo-feliz-brave-new-world/9788497594257/p/1778771" target="_blank" rel="noopener">Un mundo feliz</a><small>Huxley</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-fahrenheit-451/9786287897045/p/67194518" target="_blank" rel="noopener">Fahrenheit 451</a><small>Bradbury</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-nosotros/9788446058267/p/66945156" target="_blank" rel="noopener">Nosotros</a><small>Zamiatin</small></li>
-        <li><a href="https://feriachilenadellibro.cl/producto/9788433972743-nunca-me-abandones/" target="_blank" rel="noopener">Nunca me abandones</a><small>Ishiguro</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-los-hermanos-karamazov/9789588925363/p/47011910" target="_blank" rel="noopener">Los hermanos Karamázov</a><small>Dostoievski<b class="price">$21.470</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-memorias-del-subsuelo/9789585573529/p/64481744" target="_blank" rel="noopener">Memorias del subsuelo</a><small>Dostoievski<b class="price">$13.710</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-proceso/9789585579316/p/68426797" target="_blank" rel="noopener">El proceso</a><small>Kafka<b class="price">$16.930</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-castillo/9789566180708/p/67501280" target="_blank" rel="noopener">El castillo</a><small>Kafka<b class="price">$10.990</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-la-peste/9789588611518/p/17585752" target="_blank" rel="noopener">La peste</a><small>Camus<b class="price">$12.600</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-un-mundo-feliz-brave-new-world/9788497594257/p/1778771" target="_blank" rel="noopener">Un mundo feliz</a><small>Huxley<b class="price">$12.600</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-fahrenheit-451/9786287897045/p/67194518" target="_blank" rel="noopener">Fahrenheit 451</a><small>Bradbury<b class="price">$17.530</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-nosotros/9788446058267/p/66945156" target="_blank" rel="noopener">Nosotros</a><small>Zamiatin<b class="price">$19.670</b></small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433972743-nunca-me-abandones/" target="_blank" rel="noopener">Nunca me abandones</a><small>Ishiguro<b class="price">$15.200</b></small></li>
       </ul>
     </details>
 
     <details class="shelf">
       <summary>Chilenos <span>9</span></summary>
       <ul class="books">
-        <li><a href="https://feriachilenadellibro.cl/producto/9788433998972-un-verdor-terrible/" target="_blank" rel="noopener">Un verdor terrible</a><small>Labatut</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-maniac/9788433911001/p/55707246" target="_blank" rel="noopener">MANIAC</a><small>Labatut</small></li>
-        <li><a href="https://feriachilenadellibro.cl/producto/9788466337120-2666/" target="_blank" rel="noopener">2666</a><small>Bolaño</small></li>
-        <li><a href="https://feriachilenadellibro.cl/producto/9788433999559-bonsai/" target="_blank" rel="noopener">Bonsái</a><small>Zambra</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-chilean-poet/9781783782901/p/54524299" target="_blank" rel="noopener">Poeta chileno</a><small>Zambra</small></li>
-        <li><a href="https://feriachilenadellibro.cl/producto/9789569766275-la-dimension-desconocida/" target="_blank" rel="noopener">La dimensión desconocida</a><small>Nona Fernández</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-tengo-miedo-torero/9789566424840/p/67239193" target="_blank" rel="noopener">Tengo miedo torero</a><small>Lemebel</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-obsceno-pajaro-de-la-noche/9786287824713/p/65766672" target="_blank" rel="noopener">El obsceno pájaro de la noche</a><small>Donoso</small></li>
-        <li><a href="https://feriachilenadellibro.cl/producto/9789569646775-ygdrasil/" target="_blank" rel="noopener">Ygdrasil</a><small>Baradit</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433998972-un-verdor-terrible/" target="_blank" rel="noopener">Un verdor terrible</a><small>Labatut<b class="price">$21.200</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-maniac/9788433911001/p/55707246" target="_blank" rel="noopener">MANIAC</a><small>Labatut<b class="price">$22.500</b></small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788466337120-2666/" target="_blank" rel="noopener">2666</a><small>Bolaño<b class="price">$15.150</b></small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433999559-bonsai/" target="_blank" rel="noopener">Bonsái</a><small>Zambra<b class="price">$19.200</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-chilean-poet/9781783782901/p/54524299" target="_blank" rel="noopener">Poeta chileno</a><small>Zambra<b class="price">$23.450</b></small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9789569766275-la-dimension-desconocida/" target="_blank" rel="noopener">La dimensión desconocida</a><small>Nona Fernández<b class="price">$14.400</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-tengo-miedo-torero/9789566424840/p/67239193" target="_blank" rel="noopener">Tengo miedo torero</a><small>Lemebel<b class="price">$13.590</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-obsceno-pajaro-de-la-noche/9786287824713/p/65766672" target="_blank" rel="noopener">El obsceno pájaro de la noche</a><small>Donoso<b class="price">$18.320</b></small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9789569646775-ygdrasil/" target="_blank" rel="noopener">Ygdrasil</a><small>Baradit<b class="price">$13.650</b></small></li>
       </ul>
     </details>
 
     <details class="shelf">
       <summary>Japón y ciencia ficción <span>5</span></summary>
       <ul class="books">
-        <li><a href="https://www.buscalibre.cl/libro-kafka-en-la-orilla/9789566335146/p/62727872" target="_blank" rel="noopener">Kafka en la orilla</a><small>Murakami</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-tokio-blues/9789566335221/p/65862181" target="_blank" rel="noopener">Tokio blues</a><small>Murakami</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-proyecto-hail-mary/9789585566750/p/64600039" target="_blank" rel="noopener">Proyecto Hail Mary</a><small>Andy Weir</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-marciano/9788413143781/p/53281056" target="_blank" rel="noopener">El marciano</a><small>Andy Weir</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-problema-de-los-tres-cuerpos/9788466659734/p/47579989" target="_blank" rel="noopener">El problema de los tres cuerpos</a><small>Liu Cixin</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-kafka-en-la-orilla/9789566335146/p/62727872" target="_blank" rel="noopener">Kafka en la orilla</a><small>Murakami<b class="price">$15.450</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-tokio-blues/9789566335221/p/65862181" target="_blank" rel="noopener">Tokio blues</a><small>Murakami<b class="price">$12.290</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-proyecto-hail-mary/9789585566750/p/64600039" target="_blank" rel="noopener">Proyecto Hail Mary</a><small>Andy Weir<b class="price">$17.640</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-marciano/9788413143781/p/53281056" target="_blank" rel="noopener">El marciano</a><small>Andy Weir<b class="price">$13.500</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-problema-de-los-tres-cuerpos/9788466659734/p/47579989" target="_blank" rel="noopener">El problema de los tres cuerpos</a><small>Liu Cixin<b class="price">$15.510</b></small></li>
       </ul>
     </details>
 
     <details class="shelf">
       <summary>Fotografía y cine <span>6</span></summary>
       <ul class="books">
-        <li><a href="https://www.buscalibre.cl/libro-sobre-la-fotografia/9789585433120/p/48936562" target="_blank" rel="noopener">Sobre la fotografía</a><small>Sontag</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-la-camara-lucida/9786075693149/p/54242407" target="_blank" rel="noopener">La cámara lúcida</a><small>Barthes</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-fotografiar-del-natural/9788425230561/p/47967379" target="_blank" rel="noopener">Fotografiar del natural</a><small>Cartier-Bresson</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-guion-sustancia-estructura-estilo-y-principios-de-la-escritura-de-guiones/9788484284468/p/4218965" target="_blank" rel="noopener">El guion</a><small>Robert McKee</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-asi-se-hacen-las-peliculas/9788432156861/p/64741683" target="_blank" rel="noopener">Así se hacen las películas</a><small>Sidney Lumet</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-el-cine-segun-hitchcock/9788420674278/p/4122871" target="_blank" rel="noopener">El cine según Hitchcock</a><small>Truffaut</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-sobre-la-fotografia/9789585433120/p/48936562" target="_blank" rel="noopener">Sobre la fotografía</a><small>Sontag<b class="price">$16.350</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-la-camara-lucida/9786075693149/p/54242407" target="_blank" rel="noopener">La cámara lúcida</a><small>Barthes<b class="price">$19.020</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-fotografiar-del-natural/9788425230561/p/47967379" target="_blank" rel="noopener">Fotografiar del natural</a><small>Cartier-Bresson<b class="price">$23.220</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-guion-sustancia-estructura-estilo-y-principios-de-la-escritura-de-guiones/9788484284468/p/4218965" target="_blank" rel="noopener">El guion</a><small>Robert McKee<b class="price">$17.860</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-asi-se-hacen-las-peliculas/9788432156861/p/64741683" target="_blank" rel="noopener">Así se hacen las películas</a><small>Sidney Lumet<b class="price">$21.690</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-cine-segun-hitchcock/9788420674278/p/4122871" target="_blank" rel="noopener">El cine según Hitchcock</a><small>Truffaut<b class="price">$22.860</b></small></li>
       </ul>
     </details>
 
     <details class="shelf">
       <summary>Tecnología <span>4</span></summary>
       <ul class="books">
-        <li><a href="https://feriachilenadellibro.cl/producto/9788466359917-los-innovadores/" target="_blank" rel="noopener">Los innovadores</a><small>Isaacson</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-algorithms-to-live-by/9780007547999/p/49257587" target="_blank" rel="noopener">Algoritmos para vivir</a><small>Christian y Griffiths</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-weapons-of-math-destruction-how-big-data-increases-inequality-and-threatens-democracy/9780553418835/p/49446330" target="_blank" rel="noopener">Armas de destrucción matemática</a><small>Cathy O'Neil</small></li>
-        <li><a href="https://www.buscalibre.cl/libro-hello-world/9781784163068/p/51468623" target="_blank" rel="noopener">Hola mundo</a><small>Hannah Fry</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788466359917-los-innovadores/" target="_blank" rel="noopener">Los innovadores</a><small>Isaacson<b class="price">$12.900</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-algorithms-to-live-by/9780007547999/p/49257587" target="_blank" rel="noopener">Algoritmos para vivir</a><small>Christian y Griffiths<b class="price">$23.910</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-weapons-of-math-destruction-how-big-data-increases-inequality-and-threatens-democracy/9780553418835/p/49446330" target="_blank" rel="noopener">Armas de destrucción matemática</a><small>Cathy O'Neil<b class="price">$24.300</b></small></li>
+        <li><a href="https://www.buscalibre.cl/libro-hello-world/9781784163068/p/51468623" target="_blank" rel="noopener">Hola mundo</a><small>Hannah Fry<b class="price">$24.670</b></small></li>
       </ul>
     </details>
   </section>
