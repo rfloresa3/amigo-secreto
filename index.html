@@ -509,6 +509,84 @@
     font-size: 10.5px;
   }
 
+  /* Libros: estantes plegables para que la lista no se haga larga */
+
+  html { scroll-behavior: smooth; }
+
+  .shelf {
+    border-top: 1px solid rgba(110,80,200,0.14);
+  }
+
+  .shelf summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    font-weight: 400;
+    color: var(--fg-strong);
+  }
+
+  .shelf summary::-webkit-details-marker { display: none; }
+
+  .shelf summary span {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .shelf summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--violet-ink);
+    border-bottom: 1.5px solid var(--violet-ink);
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform .2s;
+  }
+
+  .shelf[open] summary::after {
+    transform: rotate(-135deg) translateY(-1px);
+  }
+
+  .shelf summary:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .books {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 14px;
+  }
+
+  .books li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .books a {
+    color: var(--violet-ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(91,63,214,0.25);
+  }
+
+  .books a:hover { border-bottom-color: var(--violet-ink); }
+
+  .books small {
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: right;
+    flex: none;
+  }
+
   .avoid .list li::before {
     content: "✕  ";
     color: var(--red);
@@ -582,7 +660,7 @@
       <li class="idea"><span>Botella Nalgene</span><a href="https://www.andesgear.cl/botella-32oz-wide-mouth-sustain-purple-32-oz-1000-ml-n32ozwm-om2237" target="_blank" rel="noopener">morada, 1 L ↗</a></li>
       <li class="idea"><span>Un lápiz bonito</span><a href="https://paupapeleria.cl/producto/pilot-acro-1000/" target="_blank" rel="noopener">Pilot Acro 1000 ↗</a></li>
       <li class="idea"><span>Libreta</span><small>A5, hoja blanca</small></li>
-      <li class="idea"><span>Libro físico</span><small>ver autores abajo</small></li>
+      <li class="idea"><span>Libro físico</span><a href="#libros">ver lista abajo ↓</a></li>
       <li class="idea"><span>Mug térmico</span><a href="https://keep.cl/products/mug-prime-termico-400-ml-copia?pais=cl" target="_blank" rel="noopener">Keep Prime 400 ml ↗</a></li>
       <li class="idea"><span>Calcetines</span><a href="https://newbalance.cl/calcetines-6-pares-unisex-new-balance-everyday-cushion-crew-negro.html" target="_blank" rel="noopener">New Balance, talla L ↗</a></li>
       <li class="idea"><span>Un Davidoff</span><a href="https://www.lider.cl/ip/perfumes-y-fragancias/davidoff-essentials-blue-edt-100ml-hombre/00361630563837" target="_blank" rel="noopener">le tenía el ojo a este ↗</a></li>
@@ -612,12 +690,77 @@
     <ul class="chips"><li>Rugby</li><li>Gimnasio</li><li>Running</li><li>Escalada</li><li>Baile</li><li>Fotografía</li><li>D&amp;D</li><li>Videojuegos</li><li>Anime</li><li>Películas</li><li>Música</li></ul>
   </section>
 
-  <section class="glass span-2" aria-label="Libros, música y cine">
+  <section class="glass span-2" id="libros" aria-label="Libros que me interesan">
+    <div class="label">Libros que me interesan</div>
+    <p class="lead">No los he leído. En español o inglés, da igual.</p>
+    <p class="small">Todos rondan los $13–24 mil. El link lleva a una tienda donde lo vi.</p>
+
+    <details class="shelf">
+      <summary>Clásicos y distopías <span>9</span></summary>
+      <ul class="books">
+        <li><a href="https://www.buscalibre.cl/libro-los-hermanos-karamazov/9789588925363/p/47011910" target="_blank" rel="noopener">Los hermanos Karamázov</a><small>Dostoievski</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-memorias-del-subsuelo/9789585573529/p/64481744" target="_blank" rel="noopener">Memorias del subsuelo</a><small>Dostoievski</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-proceso/9789585579316/p/68426797" target="_blank" rel="noopener">El proceso</a><small>Kafka</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-castillo/9789566180708/p/67501280" target="_blank" rel="noopener">El castillo</a><small>Kafka</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-la-peste/9789588611518/p/17585752" target="_blank" rel="noopener">La peste</a><small>Camus</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-un-mundo-feliz-brave-new-world/9788497594257/p/1778771" target="_blank" rel="noopener">Un mundo feliz</a><small>Huxley</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-fahrenheit-451/9786287897045/p/67194518" target="_blank" rel="noopener">Fahrenheit 451</a><small>Bradbury</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-nosotros/9788446058267/p/66945156" target="_blank" rel="noopener">Nosotros</a><small>Zamiatin</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433972743-nunca-me-abandones/" target="_blank" rel="noopener">Nunca me abandones</a><small>Ishiguro</small></li>
+      </ul>
+    </details>
+
+    <details class="shelf">
+      <summary>Chilenos <span>9</span></summary>
+      <ul class="books">
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433998972-un-verdor-terrible/" target="_blank" rel="noopener">Un verdor terrible</a><small>Labatut</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-maniac/9788433911001/p/55707246" target="_blank" rel="noopener">MANIAC</a><small>Labatut</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788466337120-2666/" target="_blank" rel="noopener">2666</a><small>Bolaño</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9788433999559-bonsai/" target="_blank" rel="noopener">Bonsái</a><small>Zambra</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-chilean-poet/9781783782901/p/54524299" target="_blank" rel="noopener">Poeta chileno</a><small>Zambra</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9789569766275-la-dimension-desconocida/" target="_blank" rel="noopener">La dimensión desconocida</a><small>Nona Fernández</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-tengo-miedo-torero/9789566424840/p/67239193" target="_blank" rel="noopener">Tengo miedo torero</a><small>Lemebel</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-obsceno-pajaro-de-la-noche/9786287824713/p/65766672" target="_blank" rel="noopener">El obsceno pájaro de la noche</a><small>Donoso</small></li>
+        <li><a href="https://feriachilenadellibro.cl/producto/9789569646775-ygdrasil/" target="_blank" rel="noopener">Ygdrasil</a><small>Baradit</small></li>
+      </ul>
+    </details>
+
+    <details class="shelf">
+      <summary>Japón y ciencia ficción <span>5</span></summary>
+      <ul class="books">
+        <li><a href="https://www.buscalibre.cl/libro-kafka-en-la-orilla/9789566335146/p/62727872" target="_blank" rel="noopener">Kafka en la orilla</a><small>Murakami</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-tokio-blues/9789566335221/p/65862181" target="_blank" rel="noopener">Tokio blues</a><small>Murakami</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-proyecto-hail-mary/9789585566750/p/64600039" target="_blank" rel="noopener">Proyecto Hail Mary</a><small>Andy Weir</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-marciano/9788413143781/p/53281056" target="_blank" rel="noopener">El marciano</a><small>Andy Weir</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-problema-de-los-tres-cuerpos/9788466659734/p/47579989" target="_blank" rel="noopener">El problema de los tres cuerpos</a><small>Liu Cixin</small></li>
+      </ul>
+    </details>
+
+    <details class="shelf">
+      <summary>Fotografía y cine <span>6</span></summary>
+      <ul class="books">
+        <li><a href="https://www.buscalibre.cl/libro-sobre-la-fotografia/9789585433120/p/48936562" target="_blank" rel="noopener">Sobre la fotografía</a><small>Sontag</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-la-camara-lucida/9786075693149/p/54242407" target="_blank" rel="noopener">La cámara lúcida</a><small>Barthes</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-fotografiar-del-natural/9788425230561/p/47967379" target="_blank" rel="noopener">Fotografiar del natural</a><small>Cartier-Bresson</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-guion-sustancia-estructura-estilo-y-principios-de-la-escritura-de-guiones/9788484284468/p/4218965" target="_blank" rel="noopener">El guion</a><small>Robert McKee</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-asi-se-hacen-las-peliculas/9788432156861/p/64741683" target="_blank" rel="noopener">Así se hacen las películas</a><small>Sidney Lumet</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-el-cine-segun-hitchcock/9788420674278/p/4122871" target="_blank" rel="noopener">El cine según Hitchcock</a><small>Truffaut</small></li>
+      </ul>
+    </details>
+
+    <details class="shelf">
+      <summary>Tecnología <span>4</span></summary>
+      <ul class="books">
+        <li><a href="https://feriachilenadellibro.cl/producto/9788466359917-los-innovadores/" target="_blank" rel="noopener">Los innovadores</a><small>Isaacson</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-algorithms-to-live-by/9780007547999/p/49257587" target="_blank" rel="noopener">Algoritmos para vivir</a><small>Christian y Griffiths</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-weapons-of-math-destruction-how-big-data-increases-inequality-and-threatens-democracy/9780553418835/p/49446330" target="_blank" rel="noopener">Armas de destrucción matemática</a><small>Cathy O'Neil</small></li>
+        <li><a href="https://www.buscalibre.cl/libro-hello-world/9781784163068/p/51468623" target="_blank" rel="noopener">Hola mundo</a><small>Hannah Fry</small></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="glass span-2" aria-label="Música y cine">
     <div class="rows">
-      <div class="row">
-        <div class="label">Leo</div>
-        <ul class="chips"><li>Dostoievski</li><li>Orwell</li><li>Lovecraft</li><li>Gombrich</li><li>Hawking</li><li>Ana Huang</li></ul>
-      </div>
       <div class="row">
         <div class="label">Escucho</div>
         <ul class="chips"><li>Billie Eilish</li><li>Olivia Rodrigo</li><li>Dua Lipa</li><li>Chappell Roan</li><li>Radiohead</li><li>The Killers</li><li>Coldplay</li><li>My Chemical Romance</li><li>Black Sabbath</li><li>Los Prisioneros</li><li>Chico Trujillo</li></ul>
