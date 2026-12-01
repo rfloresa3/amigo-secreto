@@ -17,15 +17,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..600&display=swap">
 
 <style>
-  /* Layout: tarjeta vertical de máximo 440px,
-     con transparencias y degradados estáticos. */
+  /* Layout: tarjeta vertical de máximo 440px, con transparencias y degradados estáticos.
+     Rendimiento: el vidrio de las tarjetas es "falso" (relleno translúcido + borde especular + sombras),
+     sin backdrop-filter. Detrás solo hay degradados suaves, así que desenfocarlos no cambia nada visualmente
+     y costaba mucha memoria de GPU. El desenfoque real queda solo en el panel y la etiqueta sobre la foto. */
 
   :root {
     --bg: #f2eefb;
     --fg: #3b3452;
     --fg-strong: #1e1833;
     --muted: #7b7394;
-    --glass: rgba(255, 255, 255, 0.74);
+    /* Relleno del vidrio: más claro arriba a la izquierda, como luz que entra */
+    --glass-fill: linear-gradient(155deg, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0.34) 55%, rgba(255,255,255,0.46) 100%);
+    /* Borde especular estilo Apple: brillante en las esquinas, casi invisible al centro */
+    --rim: linear-gradient(140deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.3) 32%, rgba(167,123,255,0.28) 62%, rgba(255,255,255,0.85) 100%);
+    --glass-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.9),
+      inset 0 -10px 24px -14px rgba(122,90,245,0.18),
+      0 1px 2px rgba(60,40,140,0.06),
+      0 16px 36px -18px rgba(90,60,180,0.34);
     --glass-2: rgba(255, 255, 255, 0.62);
     --stroke: rgba(255, 255, 255, 0.75);
     --edge: rgba(110, 80, 200, 0.12);
@@ -46,24 +56,16 @@
 
   /* Fondo estático sin capas fijas ni filtros gráficos */
 
+  /* Manchas repartidas a lo largo de toda la página (los % son de la altura total),
+     para que cada tarjeta tenga color detrás y la transparencia se note */
   html {
     min-height: 100%;
     background:
-      radial-gradient(
-        ellipse 36rem 32rem at left top,
-        rgba(196,168,255,0.78),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 30rem 34rem at right 30rem,
-        rgba(169,188,255,0.68),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 32rem 30rem at left bottom,
-        rgba(226,184,255,0.65),
-        transparent 100%
-      ),
+      radial-gradient(ellipse 38rem 32rem at 0% 0%, rgba(196,168,255,0.85), transparent 70%),
+      radial-gradient(ellipse 32rem 30rem at 100% 20%, rgba(169,188,255,0.8), transparent 70%),
+      radial-gradient(ellipse 34rem 30rem at 0% 45%, rgba(226,184,255,0.72), transparent 70%),
+      radial-gradient(ellipse 32rem 30rem at 100% 70%, rgba(183,160,255,0.75), transparent 70%),
+      radial-gradient(ellipse 36rem 28rem at 15% 100%, rgba(169,188,255,0.72), transparent 70%),
       var(--bg);
   }
 
@@ -92,18 +94,15 @@
 
   .glass {
     position: relative;
-    background: var(--glass);
-    border: 1px solid var(--stroke);
+    background: var(--glass-fill) padding-box, var(--rim) border-box;
+    border: 1px solid transparent;
     border-radius: var(--r);
     padding: 22px 20px;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow:
-      inset 0 1px 0 var(--shine),
-      0 0 0 1px var(--edge),
-      0 18px 40px -22px rgba(90, 60, 180, 0.35);
+    box-shadow: var(--glass-shadow);
   }
 
   .span-2 {
@@ -192,8 +191,11 @@
     color: var(--fg-strong);
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.86);
+    background: rgba(255,255,255,0.5);
     border: 1px solid rgba(255,255,255,0.85);
+    box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(60,40,140,0.35);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
   }
 
   .hero-panel {
@@ -204,8 +206,11 @@
     z-index: 2;
     padding: 18px 18px 16px;
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(255,255,255,0.85);
+    /* Único vidrio con desenfoque real: aquí sí hay detalle detrás (la foto) y es un elemento chico */
+    background: linear-gradient(155deg, rgba(255,255,255,0.68), rgba(255,255,255,0.42)) padding-box, var(--rim) border-box;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
     box-shadow:
       inset 0 1px 0 #fff,
       0 12px 30px -16px rgba(60, 40, 140, 0.45);
@@ -340,12 +345,9 @@
   /* Ideas */
 
   .ideas {
-    background: linear-gradient(
-      150deg,
-      rgba(196,168,255,0.55),
-      rgba(255,255,255,0.45) 55%,
-      rgba(169,188,255,0.4)
-    );
+    background:
+      linear-gradient(150deg, rgba(196,168,255,0.6), rgba(255,255,255,0.38) 55%, rgba(169,188,255,0.48)) padding-box,
+      var(--rim) border-box;
   }
 
   .idea-list {
@@ -471,9 +473,11 @@
     font-size: 13.5px;
     padding: 6px 13px;
     border-radius: 999px;
-    background: var(--glass-2);
-    border: 1px solid var(--stroke);
-    box-shadow: 0 0 0 1px var(--edge);
+    background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.48));
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow:
+      0 0 0 0.5px rgba(110,80,200,0.16),
+      0 2px 6px -3px rgba(90,60,180,0.28);
   }
 
   .notes li.want {
@@ -529,6 +533,11 @@
     padding-top: 8px;
   }
 
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hero-panel { background: rgba(255,255,255,0.88) padding-box, var(--rim) border-box; }
+    .hero-tag { background: rgba(255,255,255,0.86); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .roll.spin svg {
       animation: none;
@@ -543,7 +552,7 @@
 <main class="card">
 
   <section class="glass hero span-2" aria-label="Rodrigo Flores">
-    <img src="foto.jpg" alt="Rodrigo con equipo de montaña y bastones en una ladera nevada" width="900" height="1600">
+    <img src="foto.jpg" alt="Rodrigo con equipo de montaña y bastones en una ladera nevada" width="900" height="1600" decoding="async" fetchpriority="high">
     <span class="hero-tag">Amigo secreto · 2026</span>
     <div class="hero-panel">
       <h1 class="name">Rodrigo <b class="grad">Flores</b></h1>
